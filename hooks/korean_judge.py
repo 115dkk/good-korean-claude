@@ -1,7 +1,7 @@
 """PreToolUse 훅: 파일에 들어갈 한국어 문장을 별도 모델이 규칙과 대조해 판정한다.
 
 Write/Edit/MultiEdit이 새로 들이는 줄 가운데 한글이 든 줄과 그 앞뒤 세 줄 안의 새 줄을
-골라 판정 모델(기본 Claude Sonnet 5.5, effort medium)에게 보낸다. 앞뒤 줄을 함께 보내야
+골라 판정 모델(기본 Claude Sonnet 5.6, effort medium)에게 보낸다. 앞뒤 줄을 함께 보내야
 판정 모델이 한글 문구 옆의 코드까지 본다. 한국어 이름표 바로 아래 줄에서 예외 문자열을
 그대로 띄우는 코드가 그런 예다. 한글이 든 새 줄이 없으면 모델을 부르지 않는다.
 규칙에 분명히 걸리는 표현이 있으면 deny를 돌려주며, 걸린 표현을 각각 하나씩 어긴 규칙,
@@ -30,7 +30,7 @@ Claude Code 프로세스는 뜰 때 정한 플러그인 폴더의 훅을 끝날 
                      korean: 파일 속 한국어 문장 전부를 판정한다.
   --label TEXT       거부 사유 첫 줄에 붙일 이름.
   --model ID, --effort LEVEL
-                     판정 모델과 effort. 기본값은 claude-sonnet-5-5, medium.
+                     판정 모델과 effort. 기본값은 claude-sonnet-5-6, medium.
 
 같은 스크립트를 로컬 훅과 플러그인 훅이 함께 쓴다. 판정 모델은 사용자의 claude CLI로
 부르며, 그 호출은 설정 파일의 훅과 MCP 서버를 읽지 않고 도구도 쓰지 않는다.
@@ -146,7 +146,7 @@ def parse_args(argv):
     parser.add_argument("--section")
     parser.add_argument("--scope", choices=sorted(SCOPES), required=True)
     parser.add_argument("--label", default="규칙 판정")
-    parser.add_argument("--model", default="claude-sonnet-5-5")
+    parser.add_argument("--model", default="claude-sonnet-5-6")
     parser.add_argument("--effort", default="medium")
     return parser.parse_args(argv)
 
