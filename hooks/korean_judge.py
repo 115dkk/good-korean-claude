@@ -37,6 +37,7 @@ Claude Code 프로세스는 뜰 때 정한 플러그인 폴더의 훅을 끝날 
 """
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -133,7 +134,8 @@ and read every given line to the end.
 
 Each finding must quote the offending expression exactly as it appears in the given lines (an
 exact substring, not a paraphrase), name the rule it breaks, and give a corrected wording. Write
-"rule" and "fix" in Korean, and follow the rules yourself when you write them.
+"rule" and "fix" in Korean, and follow the rules yourself when you write them. Answer only
+through the structured output.
 
 === Rules: {label} ===
 {rules}
@@ -524,10 +526,8 @@ def judge(args, path, lines, rules):
     body = "\n".join(lines)
     truncated = len(body) > MAX_CHARS
     body = body[:MAX_CHARS]
-    # 규칙 원문은 Windows 명령줄 한도(32767자)를 넘을 수 있으므로 표준 입력으로 넘긴다.
     prompt = (
-        rules
-        + "\n\n=== Text to judge ===\nFile: "
+        "=== Text to judge ===\nFile: "
         + path
         + "\nAdded lines with Hangul and the added lines near them"
         + (" (truncated)" if truncated else "")
@@ -551,13 +551,17 @@ def judge(args, path, lines, rules):
         "json",
         "--json-schema",
         json.dumps(SCHEMA),
-        "--system-prompt",
-        "You are a gate that judges Korean text against the rules given in the message. "
-        "Answer only through the structured output.",
     ]
+    # 규칙은 시스템 프롬프트로, 판정할 글은 표준 입력으로 나누어 보낸다. 프롬프트 캐시는 앞부분이 같은 요청끼리만
+    # 재사용되므로, 둘을 한 메시지로 보내면 글이 바뀔 때마다 규칙 전체를 캐시에 새로 쓰고 한 번도 읽지 못한다.
+    # 규칙은 Windows 명령줄 한도(32767자)를 넘을 수 있어 인자가 아니라 파일로 전달한다.
+    rules_file = None
     try:
+        descriptor, rules_file = tempfile.mkstemp(prefix="korean-judge-", suffix=".txt")
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(rules)
         result = subprocess.run(
-            command,
+            [*command, "--system-prompt-file", rules_file],
             input=prompt.encode("utf-8"),
             capture_output=True,
             timeout=JUDGE_TIMEOUT,
@@ -568,6 +572,10 @@ def judge(args, path, lines, rules):
         return None, "판정이 " + str(JUDGE_TIMEOUT) + "초 안에 끝나지 않았습니다"
     except OSError as error:
         return None, "판정 모델을 실행하지 못했습니다: " + str(error)
+    finally:
+        if rules_file:
+            with contextlib.suppress(OSError):
+                os.unlink(rules_file)
     try:
         reply = json.loads(result.stdout.decode("utf-8", errors="replace"))
     except Exception:
