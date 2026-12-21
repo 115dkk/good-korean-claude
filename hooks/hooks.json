@@ -20,7 +20,7 @@
               "번역투 판정"
             ],
             "timeout": 180,
-            "statusMessage": "translationese check (Claude Sonnet 5.5)"
+            "statusMessage": "translationese check (Claude Sonnet 5.6)"
           }
         ]
       },
