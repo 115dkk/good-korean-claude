@@ -1,0 +1,69 @@
+package installed
+
+import (
+	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
+	"runtime"
+	"testing"
+)
+
+func Test설치_판으로_경로를_옮긴다(t *testing.T) {
+	t.Setenv(Forwarded, "")
+	plugins := filepath.Join(t.TempDir(), "plugins")
+	base := filepath.Join(plugins, "cache", "market", "plug")
+	old, newRoot := filepath.Join(base, "1"), filepath.Join(base, "2")
+	bin := filepath.Join("bin", "arch", "run")
+	exe := filepath.Join(old, bin)
+	dest := filepath.Join(newRoot, bin)
+	if err := os.MkdirAll(filepath.Dir(dest), 0755); err != nil {
+		t.Fatal(err)
+	}
+	write := func(path, s string) {
+		if err := os.WriteFile(path, []byte(s), 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(dest, "")
+	write(filepath.Join(newRoot, "rules"), "")
+	manifest := func(entries any) {
+		b, _ := json.Marshal(map[string]any{"plugins": map[string]any{"plug@market": entries}})
+		write(filepath.Join(plugins, "installed_plugins.json"), "\ufeff"+string(b))
+	}
+	user := map[string]string{"scope": "user", "installPath": newRoot}
+	other := map[string]string{"installPath": base}
+	manifest([]any{other, user})
+	args := []string{"judge", "--rules=" + filepath.Join(old, "rules"), filepath.Join(old, "rules"), old + "x"}
+	cmd := command(exe, args)
+	if cmd == nil || !reflect.DeepEqual(cmd.Args, []string{dest, "judge", "--rules=" + filepath.Join(newRoot, "rules"), filepath.Join(newRoot, "rules"), old + "x"}) {
+		t.Fatal(cmd)
+	}
+	if command(exe, []string{filepath.Join(old, "missing")}) != nil {
+		t.Fail()
+	}
+	manifest([]any{user, map[string]string{"installPath": old}})
+	if command(exe, args) != nil {
+		t.Fail()
+	}
+	manifest(user)
+	if command(exe, args) == nil {
+		t.Fail()
+	}
+	t.Setenv(Forwarded, "1")
+	if command(exe, args) != nil {
+		t.Fail()
+	}
+}
+func Test설치_판이_인자를_모르면_돌아온다(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("셸로 종료 코드를 돌려준다.")
+	}
+	for _, code := range []string{"0", "2", "7"} {
+		got, ok := run(exec.Command("sh", "-c", `read x; test "$x" = 한 || exit 9; exit `+code), []byte("한\n"))
+		if got != int(code[0]-'0') || ok == (code == "2") {
+			t.Error(code, got, ok)
+		}
+	}
+}
