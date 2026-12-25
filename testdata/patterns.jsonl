@@ -1,0 +1,612 @@
+{"name": ".hookignore", "rule": "*", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "*", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "*", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "*", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "*", "path": "a ", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "*", "path": "!a", "answer": true}
+{"name": ".hookgame", "rule": "*", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "a ", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "**", "path": "!a", "answer": true}
+{"name": ".hookgame", "rule": "**", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "?", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "?", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "?", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "?", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "?", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "?", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "?", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "?", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "?", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "?", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "?", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "?", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "??", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "??", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "??", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "??", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "??", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "??", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "??", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "??", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "??", "path": "a ", "answer": true}
+{"name": ".hookgame", "rule": "??", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "??", "path": "!a", "answer": true}
+{"name": ".hookgame", "rule": "??", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "[]a]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[]a]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[]a]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[]a]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[]a]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[]a]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[]a]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[]a]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[]a]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[]a]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[]a]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[]a]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[!a]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[!a]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[!a]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[!a]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[!a]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[!a]", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "[!a]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[!a]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[!a]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[!a]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[!a]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[!a]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[^a]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[^a]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[^a]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[^a]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[^a]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[^a]", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "[^a]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[^a]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[^a]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[^a]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[^a]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[^a]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[a-z]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[a-z]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[a-z]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[a-z]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[a-z]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[a-z]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[a-z]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[a-z]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[a-z]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[a-z]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[a-z]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[a-z]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[가-힣]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[가-힣]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[z-a]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[z-a]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[a-c-e]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[a-c-e]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:bad:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:bad:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[a\\]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[a\\]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[\\-]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[\\-]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[!/]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[!/]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[!/]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[!/]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[!/]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[!/]", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "[!/]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[!/]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[!/]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[!/]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[!/]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[!/]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a/", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "/a", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "/a", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "/a", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "/a", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "/a", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "/a", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "/a", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "/a/", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "/a/", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "/a/", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "/a/", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "/a/", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "/a/", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "/a/", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/**/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a/**/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/**/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/**/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/**/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/**/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/**/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/**", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a/**", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/**", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/**", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/**", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/**", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/**", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "**/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "**/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "**/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "**/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "**/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "**/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "**/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a**/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a**/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a**/b", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a**/b", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "a**/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a**/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a**/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a**/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a**/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a**/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a**/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a**/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/*/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/*/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/***/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a/***/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/***/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/***/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/***/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/***/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/***/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/?/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/?/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "!a", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "!a", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "*\n!a", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "*\n!a", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "*\n!a", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "*\n!a", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "*\n!a", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "*\n!a", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "*\n!a", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "*\n!a", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "*\n!a", "path": "a ", "answer": true}
+{"name": ".hookgame", "rule": "*\n!a", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "*\n!a", "path": "!a", "answer": true}
+{"name": ".hookgame", "rule": "*\n!a", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/\n!a/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/\n!a/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a/*\n!a/b", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a/*\n!a/b", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "\\#x", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "\\#x", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "\\#x", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "\\#x", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "\\#x", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "\\#x", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "\\#x", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "\\!a", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "\\!a", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "\\!a", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "\\!a", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "\\!a", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "\\!a", "path": "!a", "answer": true}
+{"name": ".hookgame", "rule": "\\!a", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a   ", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "a   ", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "a   ", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "a   ", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a   ", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "a   ", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a   ", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a   ", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a   ", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a   ", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a   ", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a   ", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a\\  ", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\  ", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\  ", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a\\  ", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "a ", "answer": true}
+{"name": ".hookgame", "rule": "a\\  ", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a\\  ", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a\\  ", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a\\", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a\\", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "a\\*", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "a\\*", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "#x", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "#x", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "﻿a\r\n", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "﻿a\r\n", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "ab", "answer": true}
+{"name": ".hookignore", "rule": "", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "한", "answer": true}
+{"name": ".hookignore", "rule": "", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "#x", "answer": true}
+{"name": ".hookignore", "rule": "", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "", "path": "a*", "answer": true}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:alnum:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:alnum:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:alpha:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:alpha:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:blank:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:blank:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:cntrl:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:cntrl:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:digit:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:digit:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:graph:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:graph:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:lower:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:lower:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:print:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:print:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "!", "answer": true}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:punct:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:punct:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:space:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:space:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "a", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "x/a", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "a/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "a/x/y/b", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "5", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:upper:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:upper:]]", "path": "a*", "answer": false}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "a", "answer": true}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "x/a", "answer": true}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "a/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "ab", "answer": false}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "a/x/y/b", "answer": true}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "한", "answer": false}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "5", "answer": true}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "!", "answer": false}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "a ", "answer": false}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "#x", "answer": false}
+{"name": ".hookignore", "rule": "[[:xdigit:]]", "path": "!a", "answer": false}
+{"name": ".hookgame", "rule": "[[:xdigit:]]", "path": "a*", "answer": false}
