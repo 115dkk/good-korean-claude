@@ -111,8 +111,12 @@ def report():
         for n in ('1', '3'):
             yield run('report', dict(hook_event_name='PreToolUse', tool_name='AskUserQuestion',
                                     tool_input=dict(questions=q)), {'report-guard/-ask.count': n})
+    for q in (1, [{'question': 'a', 'options': True}]):
+        yield run('report', dict(hook_event_name='PreToolUse', tool_name='AskUserQuestion',
+                                 tool_input=dict(questions=q)), {'report-guard/-ask.count': '2'})
     row = dict(type='assistant', message=dict(content=[dict(type='text', text='a'), dict(type='text', text='b')]))
-    for last in ('bad', dump(dict(type='user', message=dict(content='x'))),
+    for last in ('bad', dump(dict(type='assistant', message=dict(content=42))),
+                 dump(dict(type='assistant', message=dict(content=[dict(type='text', text=True)]))), dump(dict(type='user', message=dict(content='x'))),
                  dump(dict(type='user', isMeta=True, message=dict(content='x'))),
                  dump(dict(type='user', message=dict(content=[dict(type='tool_result')])))):
         yield run('report', dict(transcript_path='log'), {'log': dump(row) + '\n' + last})

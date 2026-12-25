@@ -54,6 +54,16 @@ func limit(path string, answer hookio.Answer, pass string) hookio.Answer {
 	}
 	return answer
 }
+
+// 문자열과 객체를 순회하면 문자열만 나오므로 그 안에는 검사할 항목이 없다.
+func iterable(v any) bool {
+	switch v.(type) {
+	case string, hookio.Object, []any:
+		return true
+	}
+	return !hookio.Truth(v)
+}
+
 func transcript(path string) string {
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -79,6 +89,9 @@ func transcript(path string) string {
 		} else if row.Get("type") != "assistant" {
 			continue
 		}
+		if !msg.Valid() && hookio.Truth(row.Get("message")) || !iterable(content) {
+			return ""
+		}
 		var parts []string
 		for _, block := range hookio.List(content) {
 			b := hookio.AsObject(block)
@@ -86,7 +99,11 @@ func transcript(path string) string {
 				if user {
 					return ""
 				}
-				parts = append(parts, b.Text("text"))
+				text, ok := b.Get("text").(string)
+				if !ok && b.Has("text") {
+					return ""
+				}
+				parts = append(parts, text)
 			}
 		}
 		if len(parts) > 0 {
@@ -95,12 +112,18 @@ func transcript(path string) string {
 	}
 	return ""
 }
-func questions(data hookio.Object) hookio.Answer {
+func questions(data hookio.Object) (hookio.Answer, bool) {
+	if !iterable(data.Get("questions")) {
+		return nil, false
+	}
 	var bad []string
 	for i, v := range hookio.List(data.Get("questions")) {
 		q, ok := v.(hookio.Object)
 		if !ok {
 			continue
+		}
+		if !iterable(q.Get("options")) {
+			return nil, false
 		}
 		header := q.Text("header")
 		var parts []string
@@ -126,11 +149,11 @@ func questions(data hookio.Object) hookio.Answer {
 		}
 	}
 	if len(bad) == 0 {
-		return nil
+		return nil, true
 	}
 	return hookio.Deny("[질문 검사] 방금 만든 질문이 사용자에게 보이는 본문 검사에 걸려 질문을 보내지 않았습니다.\n" +
 		strings.Join(bad, "\n") + "\n질문마다 제목, 본문, 선택지 이름과 설명을 모아 검사합니다. 인라인 코드, URL, 경로는 검사에서 빠집니다.\n" +
-		"질문을 고쳐 쓴 뒤 다시 물으세요. 사과나 이 검사에 대한 언급은 넣지 마세요.")
+		"질문을 고쳐 쓴 뒤 다시 물으세요. 사과나 이 검사에 대한 언급은 넣지 마세요."), true
 }
 func Check(data hookio.Object) hookio.Answer {
 	if !data.Valid() {
@@ -146,7 +169,11 @@ func Check(data hookio.Object) hookio.Answer {
 		if !input.Valid() && hookio.Truth(data.Get("tool_input")) {
 			return nil
 		}
-		return limit(ask, questions(input), "질문 검사: "+strconv.Itoa(maxBlocks)+"번 다시 써도 기준을 넘지 못해 이번 질문은 보냈습니다.")
+		answer, ok := questions(input)
+		if !ok {
+			return nil
+		}
+		return limit(ask, answer, "질문 검사: "+strconv.Itoa(maxBlocks)+"번 다시 써도 기준을 넘지 못해 이번 질문은 보냈습니다.")
 	}
 	if !hookio.Truth(data.Get("stop_hook_active")) && (!save(path, 0) || !save(ask, 0)) {
 		return nil

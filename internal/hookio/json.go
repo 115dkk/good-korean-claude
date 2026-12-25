@@ -14,6 +14,7 @@ type Object struct {
 	fields map[string]any
 }
 
+func (o Object) Has(key string) bool    { _, ok := o.fields[key]; return ok }
 func (o Object) Get(key string) any     { return o.fields[key] }
 func (o Object) Text(key string) string { return Text(o.Get(key)) }
 func AsObject(v any) Object             { o, _ := v.(Object); return o }
