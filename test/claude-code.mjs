@@ -6,12 +6,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const root = mkdtempSync(join(tmpdir(), 'plugin-'));
+// Windows may name the folder in the short form (RUNNER~1), and then Claude Code takes the files for others than those of the project.
+const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'plugin-')));
 const [home, work] = ['home', 'work'].map((name) => join(root, name));
 for (const folder of [home, work]) mkdirSync(folder);
 const write = (name, content) => ({ type: 'tool_use', id: `toolu_${name}`, name: 'Write', input: { file_path: join(work, name), content } });
