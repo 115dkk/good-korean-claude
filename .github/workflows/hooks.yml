@@ -27,6 +27,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # claude.ai takes no plugin that has a folder of this name at its top, and
+      # then the whole marketplace fails to sync (claude.com/docs/plugins/org-sync).
+      - name: There is no bin folder at the top
+        run: test ! -e bin
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -44,11 +48,11 @@ jobs:
       - name: Build for every system
         run: |
           scripts/build.sh
-          ls -lR bin
+          ls -lR programs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: bin
-          path: bin
+          name: programs
+          path: programs
           if-no-files-found: error
 
   try:
@@ -74,11 +78,11 @@ jobs:
       - run: go test ./...
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: bin
-          path: bin
+          name: programs
+          path: programs
       # An artifact does not keep the right to execute. It is no tar file, because the
       # tar of Git Bash takes korean-hooks and korean-hooks.exe for one file and deletes one.
-      - run: chmod +x bin/korean-hooks bin/*/korean-hooks
+      - run: chmod +x programs/korean-hooks programs/*/korean-hooks
       - name: Start the plugin in Claude Code
         run: |
           npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.356

@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
+            "command": "${CLAUDE_PLUGIN_ROOT}/programs/korean-hooks",
             "args": [
               "judge",
               "--rules",
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
+            "command": "${CLAUDE_PLUGIN_ROOT}/programs/korean-hooks",
             "args": [
               "emdash"
             ],
@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
+            "command": "${CLAUDE_PLUGIN_ROOT}/programs/korean-hooks",
             "args": [
               "report"
             ],
@@ -58,7 +58,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
+            "command": "${CLAUDE_PLUGIN_ROOT}/programs/korean-hooks",
             "args": [
               "report"
             ],

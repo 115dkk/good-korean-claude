@@ -21,7 +21,7 @@ on:
     paths:
       - 'skills/**'
       - 'hooks/**'
-      - 'bin/**'
+      - 'programs/**'
       - 'cmd/**'
       - 'internal/**'
       - 'scripts/build.sh'
@@ -78,11 +78,11 @@ jobs:
 
           scripts/build.sh
           version=$(set_version)
-          if [ -z "$(git status --porcelain -- .claude-plugin/plugin.json bin)" ]; then
+          if [ -z "$(git status --porcelain -- .claude-plugin/plugin.json programs)" ]; then
             echo "plugin.json is already at ${version}."
             exit 0
           fi
-          git add -- .claude-plugin/plugin.json bin
+          git add -- .claude-plugin/plugin.json programs
           git commit -q -m "chore(version): ${version}"
 
           # Someone may have pushed while this job ran: rebase once, recount
@@ -92,10 +92,10 @@ jobs:
             git pull -q --ff-only origin main
             scripts/build.sh
             version=$(set_version)
-            if [ -z "$(git status --porcelain -- .claude-plugin/plugin.json bin)" ]; then
+            if [ -z "$(git status --porcelain -- .claude-plugin/plugin.json programs)" ]; then
               exit 0
             fi
-            git add -- .claude-plugin/plugin.json bin
+            git add -- .claude-plugin/plugin.json programs
             git commit -q -m "chore(version): ${version}"
             git push origin HEAD:main
           fi
