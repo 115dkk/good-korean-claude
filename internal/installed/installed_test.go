@@ -11,8 +11,8 @@ import (
 )
 
 func Test설치_판으로_경로를_옮긴다(t *testing.T) {
-	// 윈도우의 프로그램은 bin에, 나머지는 bin 아래 시스템 폴더에 있다.
-	for _, bin := range []string{"bin/korean-hooks.exe", "bin/linux-amd64/korean-hooks"} {
+	// 윈도우의 프로그램은 programs에, 나머지는 programs 아래 시스템 폴더에 있다.
+	for _, bin := range []string{"programs/korean-hooks.exe", "programs/linux-amd64/korean-hooks"} {
 		t.Run(filepath.Base(filepath.Dir(bin)), func(t *testing.T) { forwards(t, filepath.FromSlash(bin)) })
 	}
 }

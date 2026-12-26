@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
-const program = join(import.meta.dirname, '..', 'bin', process.platform === 'win32' ? 'korean-hooks.exe' : 'korean-hooks');
+const program = join(import.meta.dirname, '..', 'programs', process.platform === 'win32' ? 'korean-hooks.exe' : 'korean-hooks');
 const input = JSON.stringify({ tool_name: 'Write', tool_input: { file_path: 'notes.md', content: '한국어 문장이 이어집니다. '.repeat(1700) } });
 const answer = JSON.stringify({ last_assistant_message: '한국어로 쓴 답변입니다. '.repeat(100), stop_hook_active: true });
 const rows = [

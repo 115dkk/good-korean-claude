@@ -81,7 +81,7 @@ golangci-lint run
 go test ./...
 ```
 
-`bin`에 든 실행 파일과 `.claude-plugin/plugin.json`의 `version`은 main에 push가 들어올 때마다 GitHub Actions가 새로 만들어 커밋합니다. 손으로 고치지 마십시오.
+`programs`에 든 실행 파일과 `.claude-plugin/plugin.json`의 `version`은 main에 push가 들어올 때마다 GitHub Actions가 새로 만들어 커밋합니다. 손으로 고치지 마십시오. claude.ai는 최상위에 `bin` 폴더가 있는 플러그인을 [동기화하지 않으므로](https://claude.com/docs/plugins/org-sync) 이 이름은 쓸 수 없습니다.
 
 ## 라이선스
 
