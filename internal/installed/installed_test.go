@@ -11,12 +11,19 @@ import (
 )
 
 func Test설치_판으로_경로를_옮긴다(t *testing.T) {
+	// 윈도우의 프로그램은 bin에, 나머지는 bin 아래 시스템 폴더에 있다.
+	for _, bin := range []string{"bin/korean-hooks.exe", "bin/linux-amd64/korean-hooks"} {
+		t.Run(filepath.Base(filepath.Dir(bin)), func(t *testing.T) { forwards(t, filepath.FromSlash(bin)) })
+	}
+}
+
+func forwards(t *testing.T, bin string) {
+	t.Helper()
 	t.Setenv(Forwarded, "")
 	t.Setenv("CLAUDE_PLUGIN_ROOT", "")
 	plugins := filepath.Join(t.TempDir(), "plugins")
 	base := filepath.Join(plugins, "cache", "market", "plug")
 	old, newRoot := filepath.Join(base, "1"), filepath.Join(base, "2")
-	bin := filepath.Join("bin", "arch", "run")
 	exe := filepath.Join(old, bin)
 	dest := filepath.Join(newRoot, bin)
 	for _, dir := range []string{old, filepath.Dir(dest)} {
