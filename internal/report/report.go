@@ -3,7 +3,7 @@ package report
 import (
 	"os"
 	"path/filepath"
-	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -15,9 +15,7 @@ const maxBlocks = 3
 func counterPath(id string) string {
 	root := os.Getenv("CLAUDE_PLUGIN_DATA")
 	if root == "" {
-		// 옛 훅의 임시 폴더 이름은 모듈 경로의 마지막 부분이다.
-		module, _, _ := strings.Cut(reflect.TypeFor[counts]().PkgPath(), "/internal/")
-		root = filepath.Join(os.TempDir(), filepath.Base(module))
+		root = filepath.Join(os.TempDir(), "good-korean-claude")
 	}
 	if id == "" {
 		id = "default"
@@ -30,9 +28,11 @@ func counterPath(id string) string {
 	}, id)
 	return filepath.Join(root, "report-guard", safe+".count")
 }
+
 func save(path string, n int) bool {
-	return os.MkdirAll(filepath.Dir(path), 0777) == nil && os.WriteFile(path, []byte(strconv.Itoa(n)), 0666) == nil
+	return os.MkdirAll(filepath.Dir(path), 0o777) == nil && os.WriteFile(path, []byte(strconv.Itoa(n)), 0o666) == nil
 }
+
 func limit(path string, answer hookio.Answer, pass string) hookio.Answer {
 	if answer == nil {
 		save(path, 0)
@@ -70,8 +70,8 @@ func transcript(path string) string {
 		return ""
 	}
 	rows := strings.Split(hookio.Newlines(hookio.Decode(raw)), "\n")
-	for i := len(rows) - 1; i >= 0; i-- {
-		v, ok := hookio.Parse([]byte(rows[i]))
+	for _, row := range slices.Backward(rows) {
+		v, ok := hookio.Parse([]byte(row))
 		if !ok {
 			continue
 		}
@@ -112,6 +112,7 @@ func transcript(path string) string {
 	}
 	return ""
 }
+
 func questions(data hookio.Object) (hookio.Answer, bool) {
 	if !iterable(data.Get("questions")) {
 		return nil, false
@@ -155,6 +156,7 @@ func questions(data hookio.Object) (hookio.Answer, bool) {
 		strings.Join(bad, "\n") + "\n질문마다 제목, 본문, 선택지 이름과 설명을 모아 검사합니다. 인라인 코드, URL, 경로는 검사에서 빠집니다.\n" +
 		"질문을 고쳐 쓴 뒤 다시 물으세요. 사과나 이 검사에 대한 언급은 넣지 마세요."), true
 }
+
 func Check(data hookio.Object) hookio.Answer {
 	if !data.Valid() {
 		return nil

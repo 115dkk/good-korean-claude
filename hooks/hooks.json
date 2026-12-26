@@ -7,9 +7,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/korean_judge.py",
+              "judge",
               "--rules",
               "${CLAUDE_PLUGIN_ROOT}/skills/chegyejeog-chulonja-v4-style/SKILL.md",
               "--section",
@@ -29,9 +29,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/block_emdash.py"
+              "emdash"
             ],
             "timeout": 15,
             "statusMessage": "em-dash check"
@@ -43,9 +43,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/report_guard.py"
+              "report"
             ],
             "timeout": 15,
             "statusMessage": "question check (em-dash, English ratio)"
@@ -58,9 +58,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/korean-hooks",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/report_guard.py"
+              "report"
             ],
             "timeout": 15,
             "statusMessage": "reply check (em-dash, English ratio)"

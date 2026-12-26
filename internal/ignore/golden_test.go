@@ -13,10 +13,10 @@ func Test파이썬과_같은_파일이_걸린다(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	d := json.NewDecoder(f)
 	root := t.TempDir()
-	if err := os.WriteFile(filepath.Join(root, ".git"), nil, 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(root, ".git"), nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	for i := 1; ; i++ {
@@ -29,7 +29,7 @@ func Test파이썬과_같은_파일이_걸린다(t *testing.T) {
 		} else if err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(root, c.Name), []byte(c.Rule), 0600); err != nil {
+		if err := os.WriteFile(filepath.Join(root, c.Name), []byte(c.Rule), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		if Listed(c.Path, root, c.Name) != c.Answer {

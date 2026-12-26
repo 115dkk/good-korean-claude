@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 
 	"github.com/115dkk/good-korean-claude/internal/hookio"
@@ -27,9 +28,10 @@ func trim(s string) string {
 	}
 	return s[:end]
 }
+
 func parse(text string) []pattern {
 	var patterns []pattern
-	for _, line := range strings.Split(strings.TrimPrefix(text, "\ufeff"), "\n") {
+	for line := range strings.SplitSeq(strings.TrimPrefix(text, "\ufeff"), "\n") {
 		if strings.HasPrefix(line, "#") {
 			continue
 		}
@@ -44,6 +46,7 @@ func parse(text string) []pattern {
 	}
 	return patterns
 }
+
 func listed(path string, patterns []pattern, empty, fold bool) bool {
 	if len(patterns) == 0 {
 		return empty
@@ -53,8 +56,8 @@ func listed(path string, patterns []pattern, empty, fold bool) bool {
 	for {
 		name, _, dir := strings.Cut(path[start:], "/")
 		end := start + len(name)
-		for i := len(patterns) - 1; i >= 0; i-- {
-			p := patterns[i]
+		for _, p := range slices.Backward(patterns) {
+
 			if !dir && p.dir {
 				continue
 			}
@@ -75,6 +78,7 @@ func listed(path string, patterns []pattern, empty, fold bool) bool {
 		start = end + 1
 	}
 }
+
 func Listed(path, cwd, name string) bool {
 	if !filepath.IsAbs(path) {
 		path = filepath.Join(cwd, path)

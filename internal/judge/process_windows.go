@@ -28,6 +28,7 @@ func prepare(cmd *exec.Cmd) {
 	cmd.Path = filepath.Join(os.Getenv("SystemRoot"), "System32", "cmd.exe")
 	cmd.SysProcAttr = &syscall.SysProcAttr{CmdLine: `cmd.exe /d /v:off /s /c "` + strings.Join(args, " ") + `"`}
 }
+
 func killTree(p *os.Process) {
 	tool := filepath.Join(os.Getenv("SystemRoot"), "System32", "taskkill.exe")
 	if exec.Command(tool, "/F", "/T", "/PID", strconv.Itoa(p.Pid)).Run() != nil {

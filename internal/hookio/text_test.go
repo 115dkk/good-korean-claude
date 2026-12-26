@@ -28,6 +28,7 @@ func Test파이썬처럼_글로_바꾼다(t *testing.T) {
 		t.Error(b.String())
 	}
 }
+
 func Test잘린_글자와_줄바꿈을_가린다(t *testing.T) {
 	if got := Decode([]byte("한\xe1\x80\xff\xff\xf1\x80")); got != "한����" {
 		t.Error(got)

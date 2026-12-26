@@ -29,6 +29,7 @@ func Strip(s string) string { return strings.TrimFunc(s, Space) }
 func Newlines(s string) string {
 	return strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n")
 }
+
 func Lines(s string) []string {
 	var lines []string
 	start := 0

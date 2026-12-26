@@ -25,7 +25,8 @@ func ExpandUser(path string) string {
 	}
 	name := path[1:i]
 	home, _ := os.UserHomeDir()
-	if runtime.GOOS == "windows" {
+	switch {
+	case runtime.GOOS == "windows":
 		if home == "" {
 			home = os.Getenv("HOMEDRIVE") + os.Getenv("HOMEPATH")
 		}
@@ -35,13 +36,13 @@ func ExpandUser(path string) string {
 			}
 			home = filepath.Join(filepath.Dir(home), name)
 		}
-	} else if name != "" {
+	case name != "":
 		u, err := user.Lookup(name)
 		if err != nil {
 			return path
 		}
 		home = u.HomeDir
-	} else if home == "" {
+	case home == "":
 		if u, err := user.Current(); err == nil {
 			home = u.HomeDir
 		}

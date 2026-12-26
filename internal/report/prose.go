@@ -96,9 +96,10 @@ func quoted(line string) bool {
 	}
 	return false
 }
+
 func judge(text string) counts {
 	var c counts
-	for _, line := range strings.Split(prose(text), "\n") {
+	for line := range strings.SplitSeq(prose(text), "\n") {
 		if quoted(line) {
 			continue
 		}
@@ -123,6 +124,7 @@ func judge(text string) counts {
 	}
 	return c
 }
+
 func (c counts) problems() []string {
 	var lines []string
 	num := strconv.Itoa

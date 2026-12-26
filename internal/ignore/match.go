@@ -1,6 +1,7 @@
 package ignore
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -13,12 +14,14 @@ const (
 	bracket
 )
 
-type span struct{ lo, hi rune }
-type token struct {
-	kind    rune
-	exclude bool
-	ranges  []span
-}
+type (
+	span  struct{ lo, hi rune }
+	token struct {
+		kind    rune
+		exclude bool
+		ranges  []span
+	}
+)
 
 var classes = map[string]string{
 	"alnum": "AZaz09", "alpha": "AZaz", "blank": "\t\t  ", "cntrl": "\x00\x1f\x7f\x7f", "digit": "09", "graph": "!~", "lower": "az", "print": " ~", "punct": "!/:@[`{~", "space": "\t\r  ", "upper": "AZ", "xdigit": "09AFaf",
@@ -133,6 +136,7 @@ func compile(s string, base bool) []token {
 	}
 	return out
 }
+
 func (t token) contains(r rune) bool {
 	if t.kind != bracket {
 		return t.kind == r
@@ -144,6 +148,7 @@ func (t token) contains(r rune) bool {
 	}
 	return false
 }
+
 func (t token) accepts(r rune, fold bool) bool {
 	if r == '/' {
 		return t.kind == '/'
@@ -175,8 +180,7 @@ func match(tokens []token, path string, fold bool) bool {
 	n := len(p)
 	ok := make([]bool, n+1)
 	ok[n] = true
-	for i := len(tokens) - 1; i >= 0; i-- {
-		t := tokens[i]
+	for _, t := range slices.Backward(tokens) {
 		switch t.kind {
 		case star, tree:
 			for j := n - 1; j >= 0; j-- {

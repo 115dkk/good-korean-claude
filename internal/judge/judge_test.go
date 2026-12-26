@@ -13,6 +13,7 @@ func Test앞뒤_세_줄에서_새_줄만_고른다(t *testing.T) {
 		t.Error(got)
 	}
 }
+
 func Test글자_수로_자른다(t *testing.T) {
 	text := strings.Repeat("한", 20000)
 	if strings.Contains(prompt("x", text), "truncated") || !strings.HasSuffix(prompt("x", text+"끝"), " (truncated):\n"+text) {

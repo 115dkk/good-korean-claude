@@ -54,6 +54,16 @@ func target(root, plugins, key string) string {
 	return chosen
 }
 
+// path가 roots 가운데 한 폴더의 안에 있으면 그 폴더에서 본 경로를, 아니면 빈 문자열을 돌려준다.
+func within(roots []string, path string) string {
+	for _, root := range roots {
+		if rel, err := filepath.Rel(root, path); err == nil && rel != "." && filepath.IsLocal(rel) {
+			return rel
+		}
+	}
+	return ""
+}
+
 func command(exe string, args []string) *exec.Cmd {
 	if os.Getenv(Forwarded) != "" {
 		return nil
@@ -70,6 +80,11 @@ func command(exe string, args []string) *exec.Cmd {
 		if dest == "" {
 			return nil
 		}
+		// ~/.claude가 다른 폴더를 가리키는 링크면 실행 파일의 경로는 링크를 따라간 것이고, 인자의 경로는 따라가기 전의 것이다.
+		roots := []string{root}
+		if named := os.Getenv("CLAUDE_PLUGIN_ROOT"); named != "" && real(named) == real(root) {
+			roots = append(roots, filepath.Clean(named))
+		}
 		argv := append([]string{exe}, args...)
 		for i, arg := range argv {
 			prefix, value := "", arg
@@ -78,8 +93,8 @@ func command(exe string, args []string) *exec.Cmd {
 					prefix, value = key+"=", v
 				}
 			}
-			rel, err := filepath.Rel(root, filepath.Clean(value))
-			if err != nil || rel == "." || !filepath.IsLocal(rel) {
+			rel := within(roots, filepath.Clean(value))
+			if rel == "" {
 				continue
 			}
 			path := filepath.Join(dest, rel)
@@ -103,6 +118,7 @@ func Forward(args []string, raw []byte) (int, bool) {
 	}
 	return run(command(exe, args), raw)
 }
+
 func run(cmd *exec.Cmd, raw []byte) (int, bool) {
 	if cmd == nil {
 		return 0, false

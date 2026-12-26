@@ -46,7 +46,7 @@ func TestMain(m *testing.M) {
 	}
 	args[len(args)-1] = "$RULES"
 	b, _ := json.Marshal(call{args, string(system), string(hookio.Read(os.Stdin)), "$TMPDIR", map[string]string{Guard: os.Getenv(Guard), "MARK": os.Getenv("MARK")}})
-	if os.WriteFile("call", b, 0600) != nil {
+	if os.WriteFile("call", b, 0o600) != nil {
 		os.Exit(93)
 	}
 	var reply response
@@ -57,8 +57,8 @@ func TestMain(m *testing.M) {
 	if reply.Timeout {
 		time.Sleep(5 * time.Second)
 	}
-	os.Stdout.WriteString(reply.Stdout)
-	os.Stderr.WriteString(reply.Stderr)
+	_, _ = os.Stdout.WriteString(reply.Stdout)
+	_, _ = os.Stderr.WriteString(reply.Stderr)
 	os.Exit(reply.Code)
 }
 
@@ -67,7 +67,7 @@ func Test파이썬과_판정_요청과_답이_같다(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	d := json.NewDecoder(f)
 	exe, err := os.Executable()
 	if err != nil {
@@ -103,7 +103,7 @@ func Test파이썬과_판정_요청과_답이_같다(t *testing.T) {
 			stub, _ := json.Marshal(c.Stub)
 			c.Files["stub"] = string(stub)
 			for path, text := range c.Files {
-				if err := os.WriteFile(path, []byte(text), 0600); err != nil {
+				if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
 					t.Fatal(err)
 				}
 			}

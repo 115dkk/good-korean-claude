@@ -2,6 +2,7 @@ package judge
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"os/exec"
 	"strconv"
@@ -34,7 +35,7 @@ func invoke(o options, path, added, system string, limit time.Duration) (hookio.
 	if err != nil {
 		return failed(err)
 	}
-	defer os.Remove(file.Name())
+	defer func() { _ = os.Remove(file.Name()) }()
 	_, err = file.WriteString(system)
 	closeErr := file.Close()
 	if err != nil {
@@ -51,21 +52,27 @@ func invoke(o options, path, added, system string, limit time.Duration) (hookio.
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	prepare(cmd)
+	// 끝난 판정 모델의 자식 프로세스가 출력을 쥐고 있어도 끝없이 기다리지 않는다.
+	cmd.WaitDelay = 10 * time.Second
 	if err := cmd.Start(); err != nil {
 		return failed(err)
 	}
 	timer := time.NewTimer(limit)
 	defer timer.Stop()
-	done := make(chan error, 1)
-	go func() { done <- cmd.Wait() }()
+	var ended error
+	done := make(chan struct{})
+	go func() {
+		ended = cmd.Wait()
+		close(done)
+	}()
 	select {
 	case <-timer.C:
 		killTree(cmd.Process)
 		<-done
 		return none, timedOut + strconv.FormatFloat(limit.Seconds(), 'f', -1, 64) + "초 안에 끝나지 않았습니다"
-	case err := <-done:
-		if _, exit := err.(*exec.ExitError); err != nil && !exit {
-			return failed(err)
+	case <-done:
+		if _, exit := errors.AsType[*exec.ExitError](ended); ended != nil && !exit {
+			return failed(ended)
 		}
 	}
 	return result(stdout.Bytes(), stderr.Bytes(), exitCode(cmd.ProcessState))

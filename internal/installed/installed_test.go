@@ -12,17 +12,20 @@ import (
 
 func Test설치_판으로_경로를_옮긴다(t *testing.T) {
 	t.Setenv(Forwarded, "")
+	t.Setenv("CLAUDE_PLUGIN_ROOT", "")
 	plugins := filepath.Join(t.TempDir(), "plugins")
 	base := filepath.Join(plugins, "cache", "market", "plug")
 	old, newRoot := filepath.Join(base, "1"), filepath.Join(base, "2")
 	bin := filepath.Join("bin", "arch", "run")
 	exe := filepath.Join(old, bin)
 	dest := filepath.Join(newRoot, bin)
-	if err := os.MkdirAll(filepath.Dir(dest), 0755); err != nil {
-		t.Fatal(err)
+	for _, dir := range []string{old, filepath.Dir(dest)} {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	write := func(path, s string) {
-		if err := os.WriteFile(path, []byte(s), 0755); err != nil {
+		if err := os.WriteFile(path, []byte(s), 0o755); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -51,11 +54,21 @@ func Test설치_판으로_경로를_옮긴다(t *testing.T) {
 	if command(exe, args) == nil {
 		t.Fail()
 	}
+	link := filepath.Join(t.TempDir(), "plugins")
+	if os.Symlink(plugins, link) == nil {
+		named := filepath.Join(link, "cache", "market", "plug", "1")
+		t.Setenv("CLAUDE_PLUGIN_ROOT", named)
+		cmd := command(exe, []string{"judge", "--rules", filepath.Join(named, "rules")})
+		if cmd == nil || cmd.Args[3] != filepath.Join(newRoot, "rules") {
+			t.Error("링크로 적은 경로를 옮기지 않았다:", cmd)
+		}
+	}
 	t.Setenv(Forwarded, "1")
 	if command(exe, args) != nil {
 		t.Fail()
 	}
 }
+
 func Test설치_판이_인자를_모르면_돌아온다(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("셸로 종료 코드를 돌려준다.")

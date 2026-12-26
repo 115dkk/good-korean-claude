@@ -21,6 +21,7 @@ func Test예외가_나도_편집을_막지_않는다(t *testing.T) {
 		}
 	}
 }
+
 func Test설치_판으로_넘겼을_때만_인자_오류로_끝낸다(t *testing.T) {
 	t.Setenv(judge.Guard, "")
 	for _, args := range [][]string{{"judge", "--future"}, {"judge", "--rules=x", "--scope"}, {"judge", "--scope=copy", "--rules"}} {

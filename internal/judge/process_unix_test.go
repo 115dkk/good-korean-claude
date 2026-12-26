@@ -16,7 +16,7 @@ func Test시간이_지나면_자식까지_끝낸다(t *testing.T) {
 	t.Setenv("PATH", root+":"+os.Getenv("PATH"))
 	// 자식이 살아 있으면 표준 출력이 닫히지 않아 Wait가 돌아오지 않는다.
 	script := "#!/bin/sh\nsleep 5 &\nprintf '%s' $! > child\nwait\n"
-	if err := os.WriteFile(filepath.Join(root, "claude"), []byte(script), 0700); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "claude"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	start := time.Now()

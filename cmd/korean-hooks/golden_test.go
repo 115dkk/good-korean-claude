@@ -18,7 +18,7 @@ func Test파이썬과_답과_횟수가_같다(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 		d := json.NewDecoder(f)
 		for i := 1; ; i++ {
 			var c struct {
@@ -39,10 +39,10 @@ func Test파이썬과_답과_횟수가_같다(t *testing.T) {
 					t.Setenv(key, v)
 				}
 				for path, text := range c.Files {
-					if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+					if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 						t.Fatal(err)
 					}
-					if err := os.WriteFile(path, []byte(text), 0600); err != nil {
+					if err := os.WriteFile(path, []byte(text), 0o600); err != nil {
 						t.Fatal(err)
 					}
 				}

@@ -52,14 +52,18 @@ func parse(args []string) (options, string) {
 	}
 	return o, ""
 }
+
 func failure(label, why string) hookio.Answer {
 	return hookio.Message(label + "을 하지 못해 이 편집은 판정 없이 통과했습니다. 사유: " + why)
 }
+
 func Panic(args []string, why string) hookio.Answer {
 	o, _ := parse(args)
 	return failure(o.label, why)
 }
+
 func Check(args []string, data hookio.Object) (hookio.Answer, int) { return check(args, data, timeout) }
+
 func check(args []string, data hookio.Object, limit time.Duration) (hookio.Answer, int) {
 	if os.Getenv(Guard) != "" {
 		return nil, 0
@@ -113,6 +117,7 @@ func check(args []string, data hookio.Object, limit time.Duration) (hookio.Answe
 	}
 	return decision(o, path, added, verdict), 0
 }
+
 func decision(o options, path, added string, verdict hookio.Object) hookio.Answer {
 	if verdict.Get("verdict") != "deny" {
 		return nil

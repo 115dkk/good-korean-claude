@@ -23,6 +23,7 @@ func Test경로_앞_글자를_남긴다(t *testing.T) {
 		t.Errorf("%q", got)
 	}
 }
+
 func Test단어_경계와_반올림을_가린다(t *testing.T) {
 	if got := judge("한https://abc\u2014 한www.x ᄀ FİLE://a"); got != (counts{1, 0, 3}) {
 		t.Error(got)

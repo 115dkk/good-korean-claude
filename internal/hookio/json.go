@@ -2,6 +2,7 @@ package hookio
 
 import (
 	"encoding/json"
+	"errors"
 	"io"
 	"strconv"
 	"strings"
@@ -28,7 +29,7 @@ func Parse(raw []byte) (any, bool) {
 		return nil, false
 	}
 	_, err = d.Token()
-	if err != io.EOF {
+	if !errors.Is(err, io.EOF) {
 		return nil, false
 	}
 	return v, true
@@ -203,6 +204,7 @@ func Emit(w io.Writer, answer Answer) {
 		_ = enc.Encode(answer)
 	}
 }
+
 func Read(r io.Reader) []byte {
 	raw, err := io.ReadAll(r)
 	if err != nil {
